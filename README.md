@@ -1,8 +1,14 @@
 # David's Chip Lab
 
+**Open a computer chip with your hand.**
+
 By Luong Quang Viet Anh, Electronic and Computer Engineering, Nanyang Polytechnic
 
-Open a computer chip with your hand. David's Chip Lab uses your webcam to follow your fingers, so you can pull a chip apart and see what every part does. It runs in the browser, and the video never leaves your device.
+### [Try it live](https://davidluong123.github.io/davids-chip-lab/)
+
+## Why I made this
+
+I work in wafer sort as an intern. Most people never see what happens inside a chip, so I wanted a way to show them. Here you can pull a chip apart with your hand and see what every part does.
 
 ## The journey
 
@@ -12,6 +18,12 @@ Open a computer chip with your hand. David's Chip Lab uses your webcam to follow
 4. **Transistor:** one switch, with its gate, source, drain and channel
 
 The models are simplified and not to scale, so every part is big enough to see.
+
+## What makes it different
+
+- Four interactive chip models with 37 named parts, each explained in plain words
+- Follows a chip from wafer sort down to a single transistor
+- Runs in the browser with only a webcam, and the video never leaves your device
 
 ## Controls
 
@@ -26,25 +38,11 @@ The models are simplified and not to scale, so every part is big enough to see.
 
 There is also a quiz (Q), a cut-away view (X), voice control (M), video recording (K) and a demo (D).
 
-## Run it
+## Run it yourself
 
-Open the GitHub Pages link in Chrome or Edge and allow the camera. To run it on your own computer, install Node.js, then run `node server.mjs` and open http://localhost:5173.
+Use Chrome or Edge. Install Node.js, run `node server.mjs`, then open http://localhost:5173.
 
-## What is new here
+## Credits
 
-David's Chip Lab is built on [WonderSnap](https://github.com/AkbarSheikh-debug/wondersnap) by Akbar Sheikh. WonderSnap provides the hand tracking, gestures, particle engine and most of the interface.
-
-Added in David's Chip Lab:
-
-- Four new chip models with 37 named parts (`src/models/chips.js`)
-- One label column that suits models that open as a stack
-- Voice names, text, colours and start screen for chips
-- Hand tracking loaded from public links, so it runs on GitHub Pages without a build step
-
-Removed: WonderSnap's original models and its tests.
-
-## Credits and licences
-
-- WonderSnap, copyright (c) 2026 Akbar Sheikh, MIT licence (see `LICENSE`)
-- MediaPipe Tasks Vision and the hand landmark model, by Google, Apache 2.0 licence
-- Chip models and changes made with help from Claude (AI)
+- Hand tracking, particle engine and base interface: [WonderSnap](https://github.com/AkbarSheikh-debug/wondersnap) by Akbar Sheikh, MIT licence (see `LICENSE`)
+- Hand landmark model: MediaPipe by Google, Apache 2.0 licence
