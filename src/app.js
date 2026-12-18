@@ -538,7 +538,7 @@ class App {
       const over = col.length ? col[col.length - 1].ly - (H - 130 * dpr) : 0;
       if (over > 0) col.forEach((it) => { it.ly -= over; });
       for (const it of col) {
-        const L = it.L, selected = it.li === this.sel, info = L.info;
+        const L = it.L, selected = it.li === this.sel, info = W / dpr > 820 ? L.info : '';
         g.font = big; let tw = g.measureText(L.label).width;
         if (info) { g.font = small; tw = Math.max(tw, g.measureText(info).width); }
         const lx = side > 0 ? Math.min(cx + rr + 24 * dpr, W - tw - 16 * dpr) : Math.max(cx - rr - 24 * dpr, tw + 16 * dpr);
@@ -569,7 +569,7 @@ class App {
     CATALOG.forEach((d, i) => {
       const b = document.createElement('button');
       b.className = 'chip'; b.dataset.index = i; b.dataset.cat = d.category;
-      b.innerHTML = `<i style="color:${rgbCss(d.color)};background:${rgbCss(d.color)}"></i>${d.name}`;
+      b.style.setProperty('--c', rgbCss(d.color)); b.innerHTML = `<i>${i + 1}</i>${d.name}`;
       b.addEventListener('click', () => this.selectModel(i));
       chips.appendChild(b); this.chips[i] = b;
     });
@@ -581,15 +581,14 @@ class App {
     this.chips.forEach((b) => { b.hidden = b.dataset.cat !== c; });
   }
 
-  guideItems(machine) {
+  guideItems() {
     return [
-      ['snap', '🫰', '<b>Snap</b> — summon particles / dissolve'],
-      ['fist', '✊', machine ? '<b>Fist</b> — put it together' : '<b>Fist</b> — form the wonder'],
-      ['open', '✋', machine ? '<b>Open slowly</b> — explode it, see inside' : '<b>Open hand</b> — morph to the next wonder'],
-      ['twist', '🔄', '<b>Twist / raise hand</b> — rotate & tilt it'],
-      ...(machine ? [['point', '☝', '<b>Point</b> at a part to learn it · <b>pinch</b> 🤏 pulls it out']] : []),
-      ['zoom', '🙌', '<b>Two hands</b> apart / together — zoom'],
-      ['peace', '✌', '<b>Peace</b> — jump to the next model'],
+      ['snap', '✨', '<b>Snap</b> to begin'],
+      ['fist', '✊', '<b>Fist</b> to build'],
+      ['open', '✋', '<b>Open</b> to pull apart'],
+      ['twist', '🔄', '<b>Twist</b> to turn'],
+      ['point', '☝', '<b>Point</b> to learn'],
+      ['peace', '✌', '<b>Peace</b> for the next step'],
     ];
   }
 
@@ -604,10 +603,10 @@ class App {
     const isM = isMachine(st.index);
     if (this.lastIndexShown !== st.index) {
       this.lastIndexShown = st.index;
-      $('cat').textContent = def.category; $('name').textContent = def.name; $('fact').textContent = def.fact || '';
+      $('cat').textContent = `Step ${st.index + 1} of ${CATALOG.length}`; $('name').textContent = def.name; $('fact').textContent = def.fact || '';
       $('bigTitle').querySelector('.t').textContent = def.name; $('bigTitle').querySelector('.s').textContent = def.fact || '';
       $('explodeBox').hidden = !isM;
-      this.chips.forEach((c, i) => c.classList.toggle('active', i === st.index));
+      this.chips.forEach((c, i) => { c.classList.toggle('active', i === st.index); c.classList.toggle('past', i < st.index); });
       if (this.activeCat !== def.category) this.showCategory(def.category);
       this.guideKey = null;
     }
@@ -625,7 +624,7 @@ class App {
     const gk = `${isM}|${hot}`;
     if (this.guideKey !== gk) {
       this.guideKey = gk;
-      $('guide').innerHTML = this.guideItems(isM).map(([k, e, txt]) => `<li class="${k === hot || (['peace', 'twist', 'point'].includes(k) && st.state === FORMED) ? 'hot' : ''}"><span class="e">${e}</span><span>${txt}</span></li>`).join('');
+      $('guide').innerHTML = this.guideItems(isM).map(([k, e, txt]) => `<li class="${k === hot ? 'hot' : ''}"><span class="e">${e}</span><span>${txt}</span></li>`).join('');
     }
     $('bigTitle').classList.toggle('show', st.state === FORMED && formT > 0.8 && this.uploaded === st.index && this.explode < 0.15 && this.sel < 0 && !this.quiz);
     // part card
@@ -655,7 +654,7 @@ class App {
     $('stats').innerHTML = `<b>${this.fps.toFixed(0)}</b> fps · <b>${(CFG.n / 1000).toFixed(0)}k</b> particles<br>${cam}${extra ? '<br>' + extra : ''}`;
     for (const e of st.events.splice(0)) {
       const name = CATALOG[st.index].name;
-      if (e === 'snap') this.toast('🫰 Snap! Particles summoned');
+      if (e === 'snap') this.toast('Snap! Particles summoned');
       else if (e === 'form') this.toast(isM ? `✊ Assembling: ${name}` : `✊ Forming ${name}`);
       else if (e === 'next') this.toast(`✌ Next: ${name}`);
       else if (e === 'select') this.toast(`→ ${name}`);
