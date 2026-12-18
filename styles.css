@@ -148,3 +148,81 @@ kbd { font-family: inherit; font-size: 11px; padding: 1px 6px; border: 1px solid
 
 .credit { margin: 14px 0 0; color: var(--muted); font-size: 12px; }
 .credit a { color: inherit; }
+
+/* ========== David's Chip Lab layout ========== */
+.brand { top: 22px; left: 32px; }
+.brand-name { letter-spacing: 0; font-size: 18px; }
+.brand-sub, .stats, .tabs, .big-title { display: none; }
+.logo { width: 28px; height: 28px; }
+.logo span { inset: 8px; }
+
+.panel { left: 32px; top: 92px; bottom: 112px; width: 268px; max-height: none; padding: 0; display: flex; flex-direction: column; gap: 14px; overflow: auto; scrollbar-width: none; }
+.panel::-webkit-scrollbar { display: none; }
+.panel section + section { margin-top: 0; }
+.now .cat { border: 0; padding: 0; color: var(--accent); font-size: 14px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.now h1 { font-size: clamp(34px, 3.4vw, 52px); line-height: 1; letter-spacing: -0.02em; margin: 6px 0 10px; }
+.fact { font-size: 15px; line-height: 1.45; }
+.panel .glass { padding: 14px; }
+.meter-head, .meter-head b { font-size: 14px; font-weight: 600; }
+#explodeSlider { width: 100%; accent-color: var(--accent); margin: 2px 0 12px; }
+.buttons { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.buttons button { padding: 8px 0; border-radius: 8px; }
+.handline { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.handline .pill { text-transform: none; letter-spacing: 0; }
+.bar { height: 4px; }
+.bar i { background: var(--accent); }
+.guide { margin-top: 8px; }
+.guide li { grid-template-columns: 26px 1fr; padding: 4px 6px; border-radius: 6px; }
+.guide li .e { font-size: 15px; }
+.guide li.hot { box-shadow: none; }
+.hands details { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.hands summary { cursor: pointer; }
+.hands label { display: block; margin: 8px 0 4px; }
+.hands select { width: 100%; padding: 6px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 7px; background: #101826; color: var(--text); font: inherit; }
+.tiny { margin-top: 8px; font-size: 12px; }
+
+.top-right { top: 18px; right: 32px; }
+.icons { max-width: none; gap: 4px; padding: 5px; background: var(--glass); border: 1px solid var(--glass-edge); border-radius: 12px; }
+.icon { border: 0; background: transparent; border-radius: 8px; display: grid; place-items: center; color: var(--muted); }
+.icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon:hover { color: var(--text); background: rgba(255, 255, 255, 0.07); }
+.icon.on { color: var(--accent); background: rgba(255, 179, 71, 0.12); box-shadow: none; }
+.help { top: 76px; right: 32px; }
+.part-card { right: 32px; top: 84px; }
+
+.catalog { bottom: 26px; width: min(760px, calc(100vw - 64px)); padding: 0; }
+.chips { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; position: relative; }
+.chips::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 15px; height: 2px; background: rgba(255, 255, 255, 0.16); }
+.chip { position: relative; flex-direction: column; gap: 8px; padding: 0; border: 0; background: none; color: var(--muted); font-size: 14px; border-radius: 8px; }
+.chip i { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #0b1220; border: 2px solid rgba(255, 255, 255, 0.22); color: var(--muted); font: 700 14px var(--font); box-shadow: none; transition: background 0.2s, border-color 0.2s; }
+.chip:hover { color: var(--text); }
+.chip:hover i, .chip.past i { border-color: var(--c); color: var(--c); }
+.chip.active { background: none; color: #fff; font-weight: 700; }
+.chip.active i { background: var(--c); border-color: var(--c); color: #0b1220; }
+
+.start-card { max-width: 880px; padding: 44px; text-align: left; display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px 48px; align-items: center; }
+.start-card h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1; letter-spacing: -0.02em; margin: 0 0 16px; }
+.start-card p { font-size: 17px; margin: 0 0 22px; }
+.start-buttons { justify-content: flex-start; }
+.start-buttons .primary { background: var(--accent); border-color: var(--accent); color: #1c1204; }
+.start-buttons .primary:hover { background: #ffc873; }
+.start-card .by { font-size: 14px; margin: 22px 0 0; }
+.steps { list-style: none; padding: 0; margin: 0; font-size: 16px; }
+.steps li { display: grid; grid-template-columns: 44px 1fr; align-items: center; padding: 11px 0; border-top: 1px solid rgba(255, 255, 255, 0.09); }
+.steps li:first-child { border-top: 0; }
+.steps span { font-size: 22px; }
+.start-msg { grid-column: 1 / -1; margin: 0 !important; font-size: 14px !important; }
+.credit { grid-column: 1 / -1; }
+
+@media (max-height: 760px) { .guide li { padding: 2px 6px; font-size: 12.5px; } .panel { gap: 10px; top: 80px; bottom: 96px; } .now h1 { font-size: 34px; } }
+@media (max-width: 820px) {
+  .brand { left: 16px; top: 18px; } .brand-name { display: none; }
+  .top-right { right: 12px; left: 56px; top: 12px; } .icons { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; max-width: 100%; } .icon { flex: none; }
+  .panel { left: 16px; right: 16px; width: auto; top: 74px; bottom: auto; overflow: visible; } .panel .glass { position: fixed; left: 16px; right: 16px; bottom: 104px; } .hands { display: none; }
+  .now h1 { font-size: 30px; margin: 2px 0 4px; }
+  .catalog { width: calc(100vw - 16px); bottom: 18px; } .chip { font-size: 12px; }
+  .start { overflow: auto; } .start-card { grid-template-columns: 1fr; padding: 24px; gap: 18px; } .steps li { padding: 7px 0; }
+  .help, .part-card { right: 16px; left: 16px; width: auto; }
+}
+.now h1 { font-size: clamp(32px, 2.9vw, 46px); }
+.start { background: rgba(3, 5, 10, 0.9); }

@@ -21,57 +21,43 @@
     </div>
   </header>
 
-  <aside id="panel" class="panel glass">
+  <aside id="panel" class="panel">
     <section class="now">
       <div class="cat" id="cat">From wafer to transistor</div>
       <h1 id="name">Wafer Sort</h1>
       <p id="fact" class="fact"></p>
     </section>
 
-    <section class="status">
-      <div class="row">
-        <span class="k">Scene</span><span id="statePill" class="pill" data-state="idle">idle</span>
-      </div>
-      <div class="row">
-        <span class="k">Hand</span><span id="posePill" class="pill pose">no hand</span>
-      </div>
-      <div class="sensitivity">
-        <div class="sensitivity-head">
-          <label class="k" for="gestureSensitivity">Gesture sensitivity</label>
-          <select id="gestureSensitivity" aria-describedby="gestureSensitivityHint">
-            <option value="standard" selected>Standard</option>
-            <option value="forgiving">More forgiving</option>
-          </select>
-        </div>
-        <div id="gestureSensitivityHint" class="hint">More forgiving helps recognize less distinct hand poses.</div>
-      </div>
-      <div class="meter">
-        <div class="meter-head"><span class="k">Hand openness</span><b id="openPct">0%</b></div>
-        <div class="bar"><i id="openBar"></i></div>
-      </div>
-      <div id="explodeBox" class="meter explode" hidden>
-        <div class="meter-head"><span class="k">Exploded view</span><b id="explodePct">0%</b></div>
-        <input id="explodeSlider" type="range" min="0" max="100" value="0" aria-label="Exploded view amount">
-        <div class="hint">Open your hand to pull it apart · close it to assemble</div>
+    <section id="explodeBox" class="openbox glass" hidden>
+      <div class="meter-head"><label for="explodeSlider">Open the chip</label><b id="explodePct">0%</b></div>
+      <input id="explodeSlider" type="range" min="0" max="100" value="0">
+      <div class="buttons">
+        <button id="bSnap" title="Space">Start</button>
+        <button id="bForm" title="F">Build</button>
+        <button id="bOpen" title="O">Open</button>
+        <button id="bNext" title="V / →">Next</button>
       </div>
     </section>
 
-    <section>
-      <div class="k">Gestures</div>
+    <section class="glass hands">
+      <div class="handline"><span>Your hand</span><span id="posePill" class="pill pose">no hand</span></div>
+      <div class="bar" aria-hidden="true"><i id="openBar"></i></div>
       <ul id="guide" class="guide"></ul>
-    </section>
-
-    <section class="buttons">
-      <button id="bSnap" title="Space">🫰 Snap</button>
-      <button id="bForm" title="F">✊ Form</button>
-      <button id="bOpen" title="O">✋ Release</button>
-      <button id="bNext" title="V / →">✌ Next</button>
+      <details>
+        <summary>Hand settings</summary>
+        <label for="gestureSensitivity">Sensitivity</label>
+        <select id="gestureSensitivity">
+          <option value="standard" selected>Standard</option>
+          <option value="forgiving">More forgiving</option>
+        </select>
+        <div class="tiny">Scene <span id="statePill" data-state="idle">idle</span>, hand open <span id="openPct">0%</span></div>
+      </details>
     </section>
   </aside>
 
   <div id="bigTitle" class="big-title"><div class="t"></div><div class="s"></div></div>
 
-  <nav id="catalog" class="catalog glass" aria-label="Models">
+  <nav id="catalog" class="catalog" aria-label="Steps of the journey">
     <div id="catTabs" class="tabs" role="tablist"></div>
     <div id="catChips" class="chips"></div>
   </nav>
@@ -92,16 +78,16 @@
   <div class="top-right">
     <div id="stats" class="stats glass"></div>
     <div class="icons">
-      <button id="bCam" class="icon" title="Camera on/off (C)">📷</button>
-      <button id="bLabels" class="icon on" title="Part labels (L)">🏷️</button>
-      <button id="bRotate" class="icon on" title="Auto-rotate (R)">⟳</button>
-      <button id="bHandRot" class="icon on" title="Hand rotation: twist your hand to turn the model (G)">🔄</button>
-      <button id="bCut" class="icon" title="Cut-away cross-section (X)">✂</button>
-      <button id="bQuiz" class="icon" title="Quiz: find the part (Q)">🎓</button>
-      <button id="bVoice" class="icon" title="Voice commands + read aloud (M)">🎤</button>
-      <button id="bRec" class="icon" title="Record a video (K)">⏺</button>
-      <button id="bDemo" class="icon" title="Play demo (D)">▶</button>
-      <button id="bHelp" class="icon" title="Keyboard help (H)">?</button>
+      <button id="bCam" class="icon" title="Camera on/off (C)" aria-label="Camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+      <button id="bLabels" class="icon on" title="Part labels (L)" aria-label="Part names"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.5" cy="8.5" r="1.2"/></svg></button>
+      <button id="bRotate" class="icon on" title="Auto-rotate (R)" aria-label="Auto-spin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/></svg></button>
+      <button id="bHandRot" class="icon on" title="Hand rotation: twist your hand to turn the model (G)" aria-label="Hand turning"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12V6.5a1.5 1.5 0 0 1 3 0V11M10 10V4.500a1.500 1.500 0 0 1 3 0V11M13 10V6a1.500 1.500 0 0 1 3 0v6M16 10.500a1.500 1.500 0 0 1 3 0V15a6 6 0 0 1-6 6c-3 0-4.500-1.500-6-4l-2.500-4a1.500 1.500 0 0 1 2.500-1.500L8 13"/></svg></button>
+      <button id="bCut" class="icon" title="Cut-away cross-section (X)" aria-label="Cut-away view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4 7h5M4 12h5M4 17h5" /><path d="M15 7h5v10h-5" stroke-dasharray="2 2"/></svg></button>
+      <button id="bQuiz" class="icon" title="Quiz: find the part (Q)" aria-label="Quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.7.4-1 .9-1 1.700M12 16.800v.2"/></svg></button>
+      <button id="bVoice" class="icon" title="Voice commands + read aloud (M)" aria-label="Voice control"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <button id="bRec" class="icon" title="Record a video (K)" aria-label="Record video"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.500" fill="currentColor"/></svg></button>
+      <button id="bDemo" class="icon" title="Play demo (D)" aria-label="Play demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></button>
+      <button id="bHelp" class="icon" title="Keyboard help (H)" aria-label="Controls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM7 10h.1M11 10h.1M15 10h.1M8 14h8"/></svg></button>
     </div>
   </div>
 
@@ -127,20 +113,22 @@
 
   <div id="start" class="start">
     <div class="start-card glass">
-      <div class="logo big" aria-hidden="true"><span></span></div>
-      <h1>David's Chip Lab</h1>
-      <p>Open a computer chip with your hand. Start at a wafer on the tester and travel down to one transistor. By Luong Quang Viet Anh.</p>
-      <ol class="steps">
-        <li><b>Snap</b> your fingers to bring in the particles.</li>
-        <li>Make a <b>fist</b> to build the model.</li>
-        <li><b>Open</b> your hand slowly to pull it apart and see what each part does.</li>
-        <li><b>Point</b> ☝ at a part to learn about it, or <b>twist</b> your hand to turn the model.</li>
-        <li>Show <b>✌</b> to go one level deeper.</li>
-      </ol>
-      <div class="start-buttons">
-        <button id="bStartCam" class="primary">Start with camera</button>
-        <button id="bStartNoCam">Continue without camera</button>
+      <div class="start-main">
+        <h1>David's<br>Chip Lab</h1>
+        <p>Open a computer chip with your hand. Start at a wafer on the tester and travel down to one transistor.</p>
+        <div class="start-buttons">
+          <button id="bStartCam" class="primary">Start with camera</button>
+          <button id="bStartNoCam">Use mouse instead</button>
+        </div>
+        <p class="by">By Luong Quang Viet Anh</p>
       </div>
+      <ol class="steps">
+        <li><span>✨</span><div><b>Snap</b> your fingers to begin</div></li>
+        <li><span>✊</span><div><b>Fist</b> to build the model</div></li>
+        <li><span>✋</span><div><b>Open</b> your hand to pull it apart</div></li>
+        <li><span>☝</span><div><b>Point</b> at a part to learn about it</div></li>
+        <li><span>✌</span><div><b>Peace sign</b> to go one level deeper</div></li>
+      </ol>
       <p id="startMsg" class="start-msg"></p>
     </div>
   </div>
